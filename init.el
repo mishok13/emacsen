@@ -530,10 +530,17 @@
   :bind (("<f7>" . magit-status)
          :map project-prefix-map
          ("m" . magit-project-status))
+  :preface
+  (defun read-worktree-directory-grouped (prompt branch)
+    (let* ((main (directory-file-name (car (car (magit-list-worktrees)))))
+           (base (file-name-as-directory (concat main "-worktrees"))))
+      (read-directory-name prompt base nil nil
+                           (and branch (string-replace "/" "-" branch)))))
   :init
   (add-hook 'git-commit-mode-hook 'flyspell-mode)
   (add-to-list 'project-switch-commands '(magit-project-status "Magit") t)
   :custom
+  (magit-read-worktree-directory-function #'read-worktree-directory-grouped)
   (magit-format-file-function #'magit-format-file-nerd-icons)
   (magit-display-buffer-function 'magit-display-buffer-fullframe-status-v1)
   (magit-bury-buffer-function 'magit-restore-window-configuration))
