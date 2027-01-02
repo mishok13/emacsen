@@ -234,6 +234,8 @@
 
 (use-package python
   :straight (:type built-in)
+  :init
+  (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
   :custom
   (python-indent-guess-indent-offset nil)
   :hook
@@ -668,13 +670,21 @@
   (mermaid-mmdc-location "bunx")
   (mermaid-flags "@mermaid-js/mermaid-cli@11.4.0"))
 
-(use-package treesit-auto
-  :custom
-  (treesit-auto-install 'prompt)
-  ;; avoid yaml-ts-mode as it's very broken https://www.reddit.com/r/emacs/comments/17gtxmr/indentation_in_yamltsmode/
-  (treesit-auto-langs '(python typescript terraform dockerfile nix go lua))
-  :config
-  (global-treesit-auto-mode))
+(use-package go-ts-mode
+  :straight (:type built-in)
+  :mode "\\.go\\'")
+
+(use-package lua-ts-mode
+  :straight (:type built-in)
+  :mode "\\.lua\\'")
+
+(use-package typescript-ts-mode
+  :straight (:type built-in)
+  :mode "\\.ts\\'")
+
+(use-package dockerfile-ts-mode
+  :straight (:type built-in)
+  :mode "\\(?:\\(?:Docker\\|Container\\)file\\(?:\\..*\\)?\\|\\.[Dd]ockerfile\\|\\.[Cc]ontainerfile\\)\\'")
 
 (use-package golden-ratio)
 

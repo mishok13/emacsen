@@ -85,7 +85,6 @@
  ("transient" . "a3e26414f2516f6443182e13e1d98882e1b209d6")
  ("transpose-frame" . "94c87794d53883a2358d13da264ad8dab9a52daa")
  ("treepy.el" . "651e2634f01f346da9ec8a64613c51f54b444bc3")
- ("treesit-auto" . "31466e4ccfd4f896ce3145c95c4c1f8b59d4bfdf")
  ("typst-ts-mode" . "1e8cc8072a22ac1dc07f1db356ca8f71c524d0c0")
  ("undo-tree" . "d8f72bbe7d3c3a2808986febd3bb1a46d4da7f51")
  ("vertico" . "93f15873d7d6244d72202c5dd7724a030a2d5b9a")
